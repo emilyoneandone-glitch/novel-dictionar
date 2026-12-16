@@ -188,7 +188,7 @@
 <div class="app">
   <header class="header">
     <div class="title-wrap">
-      <div class="eyebrow">WRITER'S INDEX · <a href="naming.html">작명소</a> · <a href="workbook.html">공부 노트</a> · <a href="dice.html">관계성 주사위</a></div>
+      <div class="eyebrow">WRITER'S INDEX · <a href="naming.html">작명소</a> · <a href="workbook.html">공부 노트</a></div>
       <h1>소설 집필 사전</h1>
     </div>
     <div class="header-actions">
@@ -1174,6 +1174,12 @@ window.addEventListener("storage", e => {
 render();
 setSyncState(isConnected() ? "ok" : "off");
 if (isConnected()) syncNow();
+else if (token()) {
+  // 작명소·공부 노트에서 이미 넣은 토큰이 있으면 자동 연결
+  setSyncState("syncing");
+  connect(token()).then(() => toast("다른 앱과 같은 계정으로 동기화를 켰어요"))
+    .catch(() => setSyncState("off"));
+}
 </script>
 </body>
 </html>
